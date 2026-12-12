@@ -18,7 +18,7 @@ https://github.com/user-attachments/assets/69677ac0-2441-4751-a013-892c05c78da0
 
 Open the [Mokxi project](https://mokxi.com/p/eB9xHY-Mu5x4FL7-?utm_source=share&utm_medium=link&ref=k8cKgYl73XfGRfQJ2AroM8rj7ApE3051nUX2GRMgrTi56CeWsmJdaj0), press the red button, and watch it count.
 
-![Mokxi simulation of the CH32V003 driving the 5-pin 188 LED display](images/mokxi-simulation.png)
+https://github.com/user-attachments/assets/9713ef0f-833a-4413-88de-05f7a9c1dde2
 
 **Note:** The simulation omits the five 68 Ω series resistors used on real hardware. In Mokxi the display buses are net labels (PC4/PC2/PC1/PA1/PA2); a series resistor needs different net names on each side or the labels short it out, and at 68 Ω per side the simulated LEDs render too dim to read. The firmware and segment wiring are identical to the breadboard build — only the resistors are missing, and only in simulation. On real hardware, always use one 68 Ω resistor per display pin.
 
