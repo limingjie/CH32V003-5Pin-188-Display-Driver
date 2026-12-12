@@ -2,6 +2,8 @@
 
 18 segments. 5 pins. 1 button. An 8-pin RISC-V chip drives a power-bank 188 display it was never supposed to drive.
 
+> 🤖🤖 Two AIs and a human walk into a breadboard. Copilot writes the code, Muse reviews it, and the human debugs all 18 segments one blink at a time — including C3, which was backwards, and a button on the programming pin, which worked everywhere except the simulator. Somehow, it counts to 199. AI-generated, AI-reviewed, human-tested, squint-approved. 😅💡
+
 ![Breadboard prototype of the CH32V003 driving the 5-pin 188 LED display](images/breadboard.jpg)
 
 ## Features
