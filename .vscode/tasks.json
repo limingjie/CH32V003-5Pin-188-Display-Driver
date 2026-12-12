@@ -4,14 +4,14 @@
         {
             "id": "firmwareTarget",
             "type": "pickString",
-            "description": "Choose firmware target",
+            "description": "Choose Firmware Target",
             "options": [
                 {
-                    "label": "SysTick - real hardware",
+                    "label": "SysTick - Real Hardware",
                     "value": "counter188_systick"
                 },
                 {
-                    "label": "Mokxi polling - simulator",
+                    "label": "Mokxi Polling - Simulator",
                     "value": "counter188_mokxi_polling"
                 }
             ],
@@ -40,6 +40,15 @@
             "args": [
                 "flash",
                 "target=${input:firmwareTarget}"
+            ],
+            "problemMatcher": []
+        },
+        {
+            "label": "Unbrick Device (Erase Code Flash)",
+            "type": "shell",
+            "command": "make",
+            "args": [
+                "unbrick"
             ],
             "problemMatcher": []
         },

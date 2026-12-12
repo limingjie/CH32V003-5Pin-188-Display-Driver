@@ -7,8 +7,6 @@
 #include "display188_driver.h"
 #include "button.h"
 
-#define DISPLAY_SCAN_HZ 1000UL
-
 #define SYSTICK_CTLR_STE   (1 << 0)
 #define SYSTICK_CTLR_STIE  (1 << 1)
 #define SYSTICK_CTLR_STCLK (1 << 2)
@@ -37,13 +35,13 @@ int main(void)
     button_init();
     systick_init();
 
-    uint16_t counter        = 0;
-    int8_t   direction      = 1;
-    uint8_t  count_hex      = 0;
-    uint8_t  test_active    = 0;
-    uint8_t  test_index     = 0;
-    uint16_t test_elapsed   = 0;
-    uint16_t step_elapsed   = 0;
+    uint16_t counter          = 0;
+    int8_t   direction        = 1;
+    uint8_t  count_hex        = 0;
+    uint8_t  test_active      = 0;
+    uint8_t  test_index       = 0;
+    uint16_t test_elapsed     = 0;
+    uint16_t step_accumulator = 0;
     display188_show(counter, count_hex);
 
     while (1)
@@ -57,19 +55,19 @@ int main(void)
         }
         else if (!test_active && event == BUTTON_EVENT_DOUBLE)
         {
-            count_hex = !count_hex;
-            counter   = 0;
-            direction = 1;
+            count_hex   = !count_hex;
+            counter     = 0;
+            direction   = 1;
             active_icon = ICON_K1;
             display188_show(counter, count_hex);
         }
         else if (event == BUTTON_EVENT_LONG)
         {
-            test_active          = !test_active;
+            test_active            = !test_active;
             display188_test_active = test_active;
-            test_index           = 0;
-            test_elapsed         = 0;
-            step_elapsed         = 0;
+            test_index             = 0;
+            test_elapsed           = 0;
+            step_accumulator       = 0;
             if (test_active)
             {
                 display188_show_test_segment(test_index);
@@ -94,9 +92,10 @@ int main(void)
             continue;
         }
 
-        if (++step_elapsed >= 250)
+        step_accumulator += DISPLAY_STEP_HZ;
+        if (step_accumulator >= DISPLAY_SCAN_HZ)
         {
-            step_elapsed = 0;
+            step_accumulator -= DISPLAY_SCAN_HZ;
             counter188_step(&counter, &direction, count_hex);
             display188_show(counter, count_hex);
         }

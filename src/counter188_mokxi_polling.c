@@ -17,16 +17,16 @@ int main(void)
 
     button_init();
 
-    uint16_t counter      = 0;
-    int8_t   direction    = 1;
-    uint8_t  count_hex    = 0;
-    uint8_t  phase_count  = 0;
-    uint8_t  frame_count  = 0;
-    uint8_t  test_active  = 0;
-    uint8_t  test_index   = 0;
-    uint16_t test_elapsed = 0;
-    uint32_t scan_period  = Ticks_from_Ms(1);
-    uint32_t next_scan    = SysTick->CNT;
+    uint16_t counter           = 0;
+    int8_t   direction         = 1;
+    uint8_t  count_hex         = 0;
+    uint8_t  phase_count       = 0;
+    uint16_t frame_accumulator = 0;
+    uint8_t  test_active       = 0;
+    uint8_t  test_index        = 0;
+    uint16_t test_elapsed      = 0;
+    uint32_t scan_period       = Ticks_from_Ms(1);
+    uint32_t next_scan         = SysTick->CNT;
     display188_show(counter, count_hex);
 
     while (1)
@@ -57,7 +57,7 @@ int main(void)
             test_index             = 0;
             test_elapsed           = 0;
             phase_count            = 0;
-            frame_count            = 0;
+            frame_accumulator      = 0;
             if (test_active)
             {
                 display188_show_test_segment(test_index);
@@ -86,9 +86,10 @@ int main(void)
         {
             phase_count = 0;
 
-            if (++frame_count == DISPLAY_STEP_FRAMES)
+            frame_accumulator += DISPLAY_STEP_HZ * DISPLAY_PIN_COUNT;
+            if (frame_accumulator >= DISPLAY_SCAN_HZ)
             {
-                frame_count = 0;
+                frame_accumulator -= DISPLAY_SCAN_HZ;
                 counter188_step(&counter, &direction, count_hex);
                 display188_show(counter, count_hex);
             }

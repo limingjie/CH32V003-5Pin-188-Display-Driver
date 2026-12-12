@@ -6,7 +6,14 @@
 
 #define DISPLAY_PIN_COUNT     5
 #define DISPLAY_SEGMENT_COUNT 18
-#define DISPLAY_STEP_FRAMES   50
+#define DISPLAY_SCAN_HZ       1000UL
+#ifndef DISPLAY_STEP_HZ
+    #define DISPLAY_STEP_HZ 5UL
+#endif
+
+#if DISPLAY_STEP_HZ < 1 || DISPLAY_STEP_HZ > DISPLAY_SCAN_HZ
+    #error "DISPLAY_STEP_HZ must be between 1 and DISPLAY_SCAN_HZ"
+#endif
 
 static const uint8_t display188_pins[DISPLAY_PIN_COUNT] = {
     GPIOv_from_PORT_PIN(GPIO_port_C, 4),  // Display PIN1
@@ -34,8 +41,8 @@ enum digit_segment
     DIGIT_G = 1 << 6,
 };
 
-#define DISPLAY_K1_INDEX 16
-#define DISPLAY_K2_INDEX 17
+#define DISPLAY_K1_INDEX                     16
+#define DISPLAY_K2_INDEX                     17
 #define DISPLAY_SEGMENT_PAIR(anode, cathode) (((anode) << 3) | (cathode))
 #define DISPLAY_SEGMENT_ANODE(pair)          ((pair) >> 3)
 #define DISPLAY_SEGMENT_CATHODE(pair)        ((pair) & 0x07)
@@ -99,14 +106,14 @@ static const uint8_t digit_patterns[16] = {
 static volatile uint32_t display188_lit_segments;
 
 // K1 blinks while counting up; K2 blinks while counting down.
-static volatile uint8_t active_icon = ICON_K1;
+static volatile uint8_t active_icon            = ICON_K1;
 static volatile uint8_t display188_test_active = 0;
 
 static void display188_show(uint16_t value, uint8_t count_hex)
 {
-    uint8_t  ones;
-    uint8_t  tens;
-    uint8_t  hundreds;
+    uint8_t ones;
+    uint8_t tens;
+    uint8_t hundreds;
 
     if (count_hex)
     {
@@ -177,14 +184,12 @@ static void counter188_step(uint16_t* counter, int8_t* direction, uint8_t count_
         (*counter)--;
     }
 
-    active_icon = active_icon == ICON_OFF
-                      ? (*direction > 0 ? ICON_K1 : ICON_K2)
-                      : ICON_OFF;
+    active_icon = active_icon == ICON_OFF ? (*direction > 0 ? ICON_K1 : ICON_K2) : ICON_OFF;
 }
 
 static void counter188_reverse(int8_t* direction)
 {
-    *direction = -*direction;
+    *direction  = -*direction;
     active_icon = *direction > 0 ? ICON_K1 : ICON_K2;
 }
 
