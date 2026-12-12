@@ -1,0 +1,7 @@
+*.elf
+*.bin
+*.hex
+*.lst
+*.map
+*.asm
+.DS_Store

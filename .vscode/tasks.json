@@ -1,0 +1,56 @@
+{
+    "version": "2.0.0",
+    "inputs": [
+        {
+            "id": "firmwareTarget",
+            "type": "pickString",
+            "description": "Choose firmware target",
+            "options": [
+                {
+                    "label": "SysTick - real hardware",
+                    "value": "counter188_systick"
+                },
+                {
+                    "label": "Mokxi polling - simulator",
+                    "value": "counter188_mokxi_polling"
+                }
+            ],
+            "default": "counter188_systick"
+        }
+    ],
+    "tasks": [
+        {
+            "label": "Build Firmware",
+            "type": "shell",
+            "command": "make",
+            "args": [
+                "build",
+                "target=${input:firmwareTarget}"
+            ],
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "Flash Firmware",
+            "type": "shell",
+            "command": "make",
+            "args": [
+                "flash",
+                "target=${input:firmwareTarget}"
+            ],
+            "problemMatcher": []
+        },
+        {
+            "label": "Clean Firmware Outputs",
+            "type": "shell",
+            "command": "make",
+            "args": [
+                "clean"
+            ],
+            "problemMatcher": []
+        }
+    ]
+}
